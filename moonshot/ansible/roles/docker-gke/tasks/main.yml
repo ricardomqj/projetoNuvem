@@ -1,0 +1,32 @@
+# Clone the moonshot repository from GithHub
+- name: Clone the moonshot repository from GitHub
+  ansible.builtin.git:
+    repo: "https://github.com/ASCN-UM/moonshot.git"
+    dest: "moonshot/"
+    single_branch: yes
+    version: master
+
+# Copy the .env file to remote
+- name: Copy the .env file to remote
+  ansible.builtin.copy:
+    dest: "moonshot/"
+    force: true
+    src: ".env"
+
+# Copy the dockerfile to remote
+- name: Copy Dockerfile to remote
+  ansible.builtin.copy:
+    dest: "moonshot/"
+    force: true
+    src: "Dockerfile"
+
+# Build the moonshot image
+- name: Build the Swap image
+  community.docker.docker_image:
+    name: "{{ swap_image }}"
+    source: build
+    state: present
+    build:
+      network: "{{ db_network }}"
+      nocache: true
+      path: "moonshot/"
