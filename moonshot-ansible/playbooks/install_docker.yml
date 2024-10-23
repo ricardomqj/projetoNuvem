@@ -1,0 +1,6 @@
+---
+- name: Instalar Docker
+  hosts: nodes
+  become: true
+  roles:
+    - docker

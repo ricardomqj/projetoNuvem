@@ -1,0 +1,30 @@
+---
+- name: Deploy Moonshot Application
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - python3
+          - python3-pip
+        state: present
+        
+    - name: Start Moonshot application
+      command: python3 /home/vagrant/moonshot/app.py
+      args:
+        chdir: /home/vagrant/moonshot
+      async: 30
+      poll: 0
+
+    - name: Ensure Moonshot application is running
+      wait_for:
+        port: 8000
+        state: started
+        timeout: 30

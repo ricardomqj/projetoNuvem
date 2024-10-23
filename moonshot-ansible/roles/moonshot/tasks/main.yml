@@ -1,0 +1,11 @@
+- name: Instalar dependências da aplicação
+  ansible.builtin.shell: |
+    cd /home/vagrant/moonshot
+    pip3 install -r requirements.txt
+
+- name: Configurar variáveis de ambiente
+  ansible.builtin.copy:
+    dest: /home/vagrant/moonshot/.env
+    content: |
+      DATABASE_URL=postgres://user:password@dbserver:5432/moonshot
+      SECRET_KEY=supersecretkey
