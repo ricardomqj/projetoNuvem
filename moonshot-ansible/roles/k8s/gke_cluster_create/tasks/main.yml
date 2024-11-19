@@ -1,8 +1,0 @@
-- name: Criar cluster GKE
-  gcp_container_cluster:
-    name: moonshot-cluster
-    project: "{{ gcp_project_id }}"
-    location: "{{ gcp_location }}"
-    initial_node_count: 3
-    state: present
-  register: gke_cluster

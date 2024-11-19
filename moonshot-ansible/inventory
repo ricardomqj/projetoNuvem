@@ -1,2 +1,0 @@
-[nodes]
-myvm ansible_host=192.168.56.10 ansible_user=vagrant
