@@ -1,0 +1,10 @@
+---
+- name: Deploy PostgreSQL Application
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', '{{ role_path }}/templates/postgres-deployment.yml') }}"
+
+- name: Expose PostgreSQL Service
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', '{{ role_path }}/templates/postgres-service.yml') }}"

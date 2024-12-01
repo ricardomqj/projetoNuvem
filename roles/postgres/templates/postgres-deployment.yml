@@ -1,0 +1,28 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: "{{ postgres_image }}"
+        ports:
+        - containerPort: {{ db_port }}
+        env:
+        - name: POSTGRES_USER
+          value: "{{ db_user }}"
+        - name: POSTGRES_PASSWORD
+          value: "{{ db_password }}"
+        - name: POSTGRES_DB
+          value: "{{ db_name }}"

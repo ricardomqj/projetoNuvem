@@ -78,7 +78,7 @@
 
 - name: Task 4 - Save DGC uvci for other tests
   ansible.builtin.replace:
-    path: inventory/{{ filename }}.yml
+    path: inventory/gcp.yml
     after: "dgc_uvci:"
     before: '\n'
     regexp: "^(.+)$"

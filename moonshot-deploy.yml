@@ -1,0 +1,17 @@
+---
+- name: Execute PostgreSQL Deployment
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - role: postgres
+      vars:
+        operation: "deploy"
+        seed_database: false
+
+- name: Execute Moonshot Deployment
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - role: moonshot
+      vars:
+        operation: "deploy"
