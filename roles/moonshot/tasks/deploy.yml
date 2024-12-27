@@ -3,38 +3,17 @@
   kubernetes.core.k8s:
     state: present
     definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-deploy.yml') }}"
+    wait: true  
 
 - name: Expose Moonshot Service
   kubernetes.core.k8s:
     state: present
-    definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-service.yml') }}"    
+    definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-service.yml') }}"   
+    wait: true 
 
 - name: Debug service info
   debug:
     var: service_info
-
-- name: Apply database migrations
-  shell: |
-    kubectl exec $(kubectl get pods -l app=moonshot -o jsonpath='{.items[0].metadata.name}') -- python /app/moonshot/manage.py migrate
-  register: migrate_result
-  retries: 5
-  delay: 10
-  until: migrate_result.rc == 0
-  args:
-    executable: /bin/bash
-  when: seed_database | bool
-
-- name: Seed the Database
-  shell: |
-    kubectl exec $(kubectl get pods -l app=moonshot -o jsonpath='{.items[0].metadata.name}') -- python /app/moonshot/seed.py
-  register: seed_db_result
-  retries: 10
-  delay: 10
-  until: seed_db_result.rc == 0
-  args:
-    executable: /bin/bash
-  when: seed_database | bool
-
 
 - name: Wait for LoadBalancer IP to be assigned
   kubernetes.core.k8s_info:
@@ -63,3 +42,26 @@
      line: "    app_ip: {{ app_ip }}"
      state: present
   when: app_ip != ""
+
+- name: Apply database migrations
+  shell: |
+    kubectl exec $(kubectl get pods -l app=moonshot -o jsonpath='{.items[0].metadata.name}') -- python /app/moonshot/manage.py migrate
+  register: migrate_result
+  retries: 5
+  delay: 10
+  until: migrate_result.rc == 0
+  args:
+    executable: /bin/bash
+  when: seed_database | bool
+
+- name: Seed the Database
+  shell: |
+    kubectl exec $(kubectl get pods -l app=moonshot -o jsonpath='{.items[0].metadata.name}') -- python /app/moonshot/seed.py
+  register: seed_db_result
+  retries: 10
+  delay: 10
+  until: seed_db_result.rc == 0
+  args:
+    executable: /bin/bash
+  when: seed_database | bool
+

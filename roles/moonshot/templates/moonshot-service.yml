@@ -5,7 +5,7 @@ metadata:
   name: moonshot-service
   namespace: default
   labels:
-    app: moonshot  # Adding this label ensures it matches the selector in the playbook
+    app: moonshot  
   annotations:
     cloud.google.com/neg: '{"ingress":true}'  
 spec:

@@ -2,7 +2,7 @@
 all:
   vars:
     # GKE cluster variables
-    gcp_project: ascn-grupo33 # ID of GCP Project
+    gcp_project: ascngrupo33 # ID of GCP Project
     gcp_auth_kind: serviceaccount # Do not change
     gcp_cred_file: gcp_cred_file.json # Path to service account keys (json file downloaded from GCP)
 
@@ -20,5 +20,8 @@ all:
     # END Test variables (DO NOT CHANGE)
 
     # APP variables
-    app_ip:
+    app_ip: 34.46.154.114
     app_port: '8000' # ! Needs to be updated
+
+    # Python interpreter path (updated)
+    ansible_python_interpreter: /usr/bin/python3
