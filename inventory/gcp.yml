@@ -16,11 +16,11 @@ all:
     app_notifier_email: notifier@moonshot.pt
     app_notifier_password: 123456
     result_code: 200
-    dgc_uvci:
+    dgc_uvci: 01-PT-RE0E9CCA4109886048D00A397006527F110029-0
     # END Test variables (DO NOT CHANGE)
 
     # APP variables
-    app_ip: 34.46.154.114
+    app_ip: 34.29.213.142
     app_port: '8000' # ! Needs to be updated
 
     # Python interpreter path (updated)

@@ -27,5 +27,3 @@ EXPOSE 8000
 
 # Command to run the application
 CMD ["./script.sh"]
-
-

@@ -15,3 +15,4 @@
     - role: moonshot
       vars:
         operation: "deploy"
+        #seed_database: false

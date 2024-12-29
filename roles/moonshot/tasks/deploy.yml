@@ -43,6 +43,15 @@
      state: present
   when: app_ip != ""
 
+- name: Verify login endpoint is accessible
+  uri:
+    url: "http://{{ app_ip }}:8000/api/health"
+    method: GET
+  register: login_status
+  retries: 5
+  delay: 5
+  until: login_status.status == 200
+
 - name: Apply database migrations
   shell: |
     kubectl exec $(kubectl get pods -l app=moonshot -o jsonpath='{.items[0].metadata.name}') -- python /app/moonshot/manage.py migrate

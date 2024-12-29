@@ -1,8 +1,8 @@
 #! /bin/bash
-python3 moonshot/manage.py migrate
+python3 manage.py migrate
 
 if [ $SEED = true ]; then
-    python3 moonshot/seed.py
+    python3 seed.py
 fi
 
-python3 moonshot/manage.py runserver 0.0.0.0:8000
+python3 manage.py runserver 0.0.0.0:8000

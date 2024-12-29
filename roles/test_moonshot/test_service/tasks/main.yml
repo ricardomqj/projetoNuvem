@@ -3,7 +3,7 @@
   ansible.builtin.meta: refresh_inventory
 
 - name: Task 0 - Check access to App (HTTP GET should return {{ result_code }})
-  ansible.builtin.uri:  
+  ansible.builtin.uri:
     url: "http://{{ app_ip }}:{{ app_port }}/api/health"
     method: GET
     status_code: 200
