@@ -3,17 +3,26 @@
   kubernetes.core.k8s:
     state: present
     definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-deploy.yml') }}"
-    wait: true  
 
 - name: Expose Moonshot Service
   kubernetes.core.k8s:
     state: present
     definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-service.yml') }}"   
-    wait: true 
 
 - name: Debug service info
   debug:
     var: service_info
+
+- name: Wait till Moonshot pod is successfully created
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: default
+    label_selectors:
+      - app=moonshot
+    wait: true
+    wait_sleep: 5
+    wait_timeout: 18100
+  register: moonshot_pod_info
 
 - name: Wait for LoadBalancer IP to be assigned
   kubernetes.core.k8s_info:
@@ -43,14 +52,17 @@
      state: present
   when: app_ip != ""
 
-- name: Verify login endpoint is accessible
-  uri:
-    url: "http://{{ app_ip }}:8000/api/health"
-    method: GET
-  register: login_status
-  retries: 5
-  delay: 5
-  until: login_status.status == 200
+#- name: Verify login endpoint is accessible
+#  uri:
+#    url: "http://{{ app_ip }}:8000/api/health"
+#    method: GET
+#  register: login_status
+#  retries: 5
+#  delay: 5
+#  until: login_status.status == 200
+
+- name: Wait for Moonshot to be Ready
+  command: kubectl rollout status deployment/moonshot
 
 - name: Apply database migrations
   shell: |
@@ -74,3 +86,7 @@
     executable: /bin/bash
   when: seed_database | bool
 
+- name: Deploy HPA for Moonshot
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', '{{ role_path }}/templates/moonshot-hpa.yml') }}"

@@ -10,9 +10,11 @@ metadata:
     cloud.google.com/neg: '{"ingress":true}'  
 spec:
   type: LoadBalancer
+  sessionAffinity: None
   selector:
     app: moonshot
   ports:
     - protocol: TCP
       port: {{ moonshot_service_port }}
       targetPort: {{ moonshot_target_port }}
+

@@ -21,6 +21,13 @@ spec:
         image: "{{ moonshot_image }}"
         ports:
         - containerPort: {{ moonshot_port }}
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
         env:
         - name: DB_HOST
           value: "{{ db_host }}"

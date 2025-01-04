@@ -6,8 +6,7 @@
     - role: postgres
       vars:
         operation: "deploy"
-        seed_database: false
-
+        
 - name: Execute Moonshot Deployment
   hosts: localhost
   gather_facts: false
@@ -15,4 +14,3 @@
     - role: moonshot
       vars:
         operation: "deploy"
-        #seed_database: false
