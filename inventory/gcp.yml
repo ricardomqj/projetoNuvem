@@ -10,15 +10,15 @@ all:
     gcp_image_type: ubuntu_containerd
     gcp_machine_type: e2-small # Can be changed if necessary
     gcp_disk_size_gb: 100 # Can be changed if necessary
-    gcp_initial_node_count: 2 # Number of nodes to create. Can be changed if necessary
+    gcp_initial_node_count: 4 # Number of nodes to create. Can be changed if necessary
 
     # BEGIN Test variables (DO NOT CHANGE)
     app_notifier_email: notifier@moonshot.pt
     app_notifier_password: 123456
     result_code: 200
-    dgc_uvci: 01-PT-REE21522E80FD5604AD20A4EE0C7CBD99D792E-3
+    dgc_uvci: 01-PT-RE71A18A360BB1F0453709CEE010B31CB8AE66-8
     # END Test variables (DO NOT CHANGE)
 
     # APP variables
-    app_ip: 34.70.45.243
+    app_ip:
     app_port: '8000' # ! Needs to be updated
